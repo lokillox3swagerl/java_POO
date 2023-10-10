@@ -1,0 +1,30 @@
+package examdemo;
+
+import java.util.ArrayList;
+
+class usuario {
+    int id;
+    String nombre;
+    ArrayList<usuario> usuarios;
+    
+
+    public usuario(int id, String nombre){
+        this.id = id;
+        this.nombre = nombre;
+        this.usuarios = new ArrayList<>();
+    }
+    void guardar_usuario(usuario usuario){
+        usuarios.add(usuario);
+    }
+    String getNombre(){
+        return nombre;
+    }
+    int getId(){
+        return id;
+    }
+    void imprimir_usuario(usuario usuario){
+        nombre = usuario.getNombre();
+        id = usuario.getId();
+        System.out.println(id+" "+nombre);
+    }
+}   
