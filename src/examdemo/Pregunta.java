@@ -8,6 +8,16 @@ package examdemo;
  *
  * @author rgera
  */
-public class Pregunta {
+public abstract class Pregunta {
+    int peso;
     
+    public Pregunta() {
+        this.peso = 0; 
+    }
+    public int getPeso() {
+        return peso;
+    }
+    public void setPeso(int valor){
+        this.peso = valor;       
+    }    
 }
