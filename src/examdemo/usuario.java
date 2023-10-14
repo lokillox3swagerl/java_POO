@@ -6,7 +6,6 @@ class usuario {
     int id;
     String nombre;
     ArrayList<usuario> usuarios;
-    
 
     public usuario(int id, String nombre){
         this.id = id;
