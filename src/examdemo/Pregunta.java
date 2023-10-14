@@ -20,4 +20,4 @@ public abstract class Pregunta {
     public void setPeso(int valor){
         this.peso = valor;       
     }    
-}
+}//sis
