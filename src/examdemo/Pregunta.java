@@ -10,14 +10,23 @@ package examdemo;
  */
 public abstract class Pregunta {
     int peso;
+    String texto;
     
     public Pregunta() {
-        this.peso = 0; 
+        this.peso = 0;
+        this.texto = " "; 
+    }
+    public Pregunta(String texto) {
+        this.texto=texto;
     }
     public int getPeso() {
         return peso;
     }
     public void setPeso(int valor){
         this.peso = valor;       
-    }    
-}//sis
+    }
+    public String getText(String valor){
+        return texto;
+    }
+    public abstract void buscar();
+}
