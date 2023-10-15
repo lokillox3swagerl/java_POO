@@ -16,8 +16,9 @@ public abstract class Pregunta {
         this.peso = 0;
         this.texto = " "; 
     }
-    public Pregunta(String texto) {
-        this.texto=texto;
+    public Pregunta(String texto,int peso) {
+        this.texto = texto;
+        this.peso = peso;
     }
     public int getPeso() {
         return peso;
@@ -25,8 +26,9 @@ public abstract class Pregunta {
     public void setPeso(int valor){
         this.peso = valor;       
     }
-    public String getText(String valor){
+    public String getText(){
         return texto;
     }
-    public abstract void buscar();
+
+    public abstract void buscar(usuario usuario);
 }
