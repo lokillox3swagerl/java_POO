@@ -24,12 +24,16 @@ class usuario {
     int getId(){
         return id;
     }
+    int getPuntaje(){
+        return puntaje;
+    }
     void cambiarPuntaje(int puntos){
         puntaje = puntaje + puntos;
     }
     void imprimir_usuario(usuario usuario){
         nombre = usuario.getNombre();
         id = usuario.getId();
-        System.out.println(id+" "+nombre);
+        puntaje = usuario.getPuntaje();
+        System.out.println(id+" "+nombre+" "+"puntaje = "+puntaje);
     }
 }   
