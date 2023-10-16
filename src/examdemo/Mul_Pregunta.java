@@ -43,7 +43,8 @@ public class Mul_Pregunta extends Pregunta{
                 System.out.println("respuesta correcta!");
                 break;     
             }else if(cont <= respuestas.size()){ 
-                    System.out.println("la respuesta correcta era = B");
+                    System.out.println("\nIncorrecto... :c\nla respuesta correcta era = B");
+                    break; 
             }
         }
         /*for (int i=0;i<3;i++){
