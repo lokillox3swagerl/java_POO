@@ -19,33 +19,32 @@ public class Mul_Pregunta extends Pregunta{
     respuestas.add(respuesta);
    }
     public void buscar(usuario usuario){
-        int cont = 0;
         Mul_Pregunta pregunta1 = new Mul_Pregunta("\nque color es el agua?\n",2);
         pregunta1.agregarRespuestas("a) Color blanco");
         pregunta1.agregarRespuestas("b) incoloro");
         pregunta1.agregarRespuestas("c) azul");
-        //Mul_Pregunta pregunta2 = new Mul_Pregunta("que ruido hacen las girafas",3);
-        //Mul_Pregunta pregunta3 = new Mul_Pregunta("de que compañia pertenece la marca 'kapo'",4);
+        Mul_Pregunta pregunta2 = new Mul_Pregunta("que ruido hacen las girafas",3);
+        pregunta2.agregarRespuestas("a) maullan");
+        pregunta2.agregarRespuestas("b) no emiten ruidos");
+        pregunta2.agregarRespuestas("c) gruñen");
+        Mul_Pregunta pregunta3 = new Mul_Pregunta("de que compañia pertenece la marca 'kapo'",4);
+        pregunta3.agregarRespuestas("a) Coca-Cola");
+        pregunta3.agregarRespuestas("b) P&G");
+        pregunta3.agregarRespuestas("c) Andina");        
         //String textoIngresado = scanner.nextLine();
         System.out.println("\nPreguntas de seleccion multiples!\n");
         System.out.println(pregunta1.texto);
         for (String j : pregunta1.respuestas) {
             System.out.println(j);
         }
-        for (String i : respuestas) {
-            System.out.println(i + "\n");
-        }
         String textoIngresado = scanner.nextLine();
-        for (String i : pregunta1.respuestas) {
-            if (textoIngresado.equalsIgnoreCase("b")){    
-                int p = pregunta1.getPeso();
-                usuario.cambiarPuntaje(p);
-                System.out.println("respuesta correcta!");
-                break;     
-            }else if(cont <= respuestas.size()){ 
-                    System.out.println("\nIncorrecto... :c\nla respuesta correcta era = B");
-                    break; 
-            }
+        if (textoIngresado.equalsIgnoreCase("b")){    
+            int p = pregunta1.getPeso();                
+            usuario.cambiarPuntaje(p);
+            System.out.println("respuesta correcta!");    
+        }else{
+            System.out.println("Incorrecto... La respuesta correcta era = " + pregunta1.respuestas.get(1));
+
         }
         /*for (int i=0;i<3;i++){
         System.out.println("pregunta "+ i + ":" + pregunta1 + "en la posicion i");
