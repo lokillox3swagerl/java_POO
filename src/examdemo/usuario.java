@@ -5,14 +5,16 @@ import java.util.ArrayList;
 class usuario {
     int id;
     String nombre;
+    int puntaje;
     ArrayList<usuario> usuarios;
 
     public usuario(int id, String nombre){
         this.id = id;
         this.nombre = nombre;
         this.usuarios = new ArrayList<>();
+        this.puntaje = 0;
     }
-    void guardar_usuario(usuario usuario){
+    public void guardar_usuario(usuario usuario){
         usuarios.add(usuario);
     }
     String getNombre(){
@@ -21,9 +23,16 @@ class usuario {
     int getId(){
         return id;
     }
+    int getPuntaje(){
+        return puntaje;
+    }
+    void cambiarPuntaje(int puntos){
+        puntaje = puntaje + puntos;
+    }
     void imprimir_usuario(usuario usuario){
         nombre = usuario.getNombre();
         id = usuario.getId();
-        System.out.println(id+" "+nombre);
+        puntaje = usuario.getPuntaje();
+        System.out.println(id+" "+nombre+" "+"puntaje = "+puntaje);
     }
 }   
