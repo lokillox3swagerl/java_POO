@@ -7,7 +7,6 @@ class usuario {
     String nombre;
     int puntaje;
     ArrayList<usuario> usuarios;
-    
 
     public usuario(int id, String nombre){
         this.id = id;
