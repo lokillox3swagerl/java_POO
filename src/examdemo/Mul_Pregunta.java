@@ -33,30 +33,57 @@ public class Mul_Pregunta extends Pregunta{
         pregunta3.agregarRespuestas("c) Andina");        
         //String textoIngresado = scanner.nextLine();
         System.out.println("\nPreguntas de seleccion multiples!\n");
-        System.out.println(pregunta1.texto);
-        for (String j : pregunta1.respuestas) {
-            System.out.println(j);
-        }
-        String textoIngresado = scanner.nextLine();
-        if (textoIngresado.equalsIgnoreCase("b")){    
-            int p = pregunta1.getPeso();                
-            usuario.cambiarPuntaje(p);
-            System.out.println("respuesta correcta!");    
-        }else{
-            System.out.println("Incorrecto... La respuesta correcta era = " + pregunta1.respuestas.get(1));
+        for (int i = 1; i <4; i++){
+            switch (i) {
+                case 1:
+                    System.out.println(pregunta1.texto);
+                    for (String j : pregunta1.respuestas) {
+                        System.out.println(j);
+                    }
+                    String textoIngresado = scanner.nextLine();
+                    if (textoIngresado.equalsIgnoreCase("b")){    
+                        int p = pregunta1.getPeso();                
+                        usuario.cambiarPuntaje(p);
+                        System.out.println("respuesta correcta!");    
+                    }else{
+                        System.out.println("Incorrecto... La respuesta correcta era = " + pregunta1.respuestas.get(1));
 
-        }
-        /*for (int i=0;i<3;i++){
-        System.out.println("pregunta "+ i + ":" + pregunta1 + "en la posicion i");
-        System.out.println("imprimir aqui las respuestas  para que el usuario vea cual seleccionar 'a,b,c' que deberian estar guardadas en el ArrayList=respuestas");
-        String textoIngresado = scanner.nextLine();//aqui leer la respuesta del usuario
-            if(textoIngresado == "a"){//si la repsuesta del usuario es correcta
-                int p = pregunta1.getPeso();
-                usuario.cambiarPuntaje(p);
-            }else{
-                System.out.println("la respuesta correcta era:");
-                //imprimir respuesta correcta
+                    }
+                    break;
+                case 2:
+                    System.out.println(pregunta2.texto);
+                    for (String j : pregunta2.respuestas) {
+                        System.out.println(j);
+                    }
+                    textoIngresado = scanner.nextLine();
+                    if (textoIngresado.equalsIgnoreCase("b")){    
+                        int p = pregunta2.getPeso();                
+                        usuario.cambiarPuntaje(p);
+                        System.out.println("respuesta correcta!");    
+                    }else{
+                        System.out.println("Incorrecto... La respuesta correcta era = " + pregunta2.respuestas.get(1));
+
+                    }
+                    break;
+                case 3:
+                    System.out.println(pregunta3.texto);
+                    for (String j : pregunta3.respuestas) {
+                        System.out.println(j);
+                    }
+                    textoIngresado = scanner.nextLine();
+                    if (textoIngresado.equalsIgnoreCase("a")){    
+                        int p = pregunta3.getPeso();                
+                        usuario.cambiarPuntaje(p);
+                        System.out.println("respuesta correcta!");    
+                    }else{
+                        System.out.println("Incorrecto... La respuesta correcta era = " + pregunta3.respuestas.get(0));
+
+                    }
+                    break;
+                default:
+                System.out.println("er0rr");
+                    break;
             }
-        }*/
+        }    
     }    
 }
