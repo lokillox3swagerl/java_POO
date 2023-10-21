@@ -19,15 +19,15 @@ public class Mul_Pregunta extends Pregunta{
     respuestas.add(respuesta);
    }
     public void buscar(usuario usuario){
-        Mul_Pregunta pregunta1 = new Mul_Pregunta("\nque color es el agua?\n",2);
+        Mul_Pregunta pregunta1 = new Mul_Pregunta("\n¿De que color es el agua?\n",2);
         pregunta1.agregarRespuestas("a) Color blanco");
         pregunta1.agregarRespuestas("b) incoloro");
         pregunta1.agregarRespuestas("c) azul");
-        Mul_Pregunta pregunta2 = new Mul_Pregunta("que ruido hacen las girafas",3);
-        pregunta2.agregarRespuestas("a) maullan");
-        pregunta2.agregarRespuestas("b) no emiten ruidos");
-        pregunta2.agregarRespuestas("c) gruñen");
-        Mul_Pregunta pregunta3 = new Mul_Pregunta("de que compañia pertenece la marca 'kapo'",4);
+        Mul_Pregunta pregunta2 = new Mul_Pregunta("¿Que ruido hacen las girafas?",3);
+        pregunta2.agregarRespuestas("a) Maullan");
+        pregunta2.agregarRespuestas("b) No emiten ruidos");
+        pregunta2.agregarRespuestas("c) Gruñen");
+        Mul_Pregunta pregunta3 = new Mul_Pregunta("¿De que compañia pertenece la marca 'kapo'?",4);
         pregunta3.agregarRespuestas("a) Coca-Cola");
         pregunta3.agregarRespuestas("b) P&G");
         pregunta3.agregarRespuestas("c) Andina");        
@@ -44,9 +44,9 @@ public class Mul_Pregunta extends Pregunta{
                     if (textoIngresado.equalsIgnoreCase("b")){    
                         int p = pregunta1.getPeso();                
                         usuario.cambiarPuntaje(p);
-                        System.out.println("respuesta correcta!");    
+                        System.out.println("respuesta correcta!\n");    
                     }else{
-                        System.out.println("Incorrecto... La respuesta correcta era = " + pregunta1.respuestas.get(1));
+                        System.out.println("\nIncorrecto... La respuesta correcta era = " + pregunta1.respuestas.get(1));
 
                     }
                     break;
