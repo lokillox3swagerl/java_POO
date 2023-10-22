@@ -11,10 +11,24 @@ public class Exam {
     }
     void darExamen(){
         Mul_Pregunta pregunta = new Mul_Pregunta();
-        Resp_Cortas_Preguntas pregunta1 = new Respons_Cortas_Preguntas();
+        Resp_Cortas_Preguntas pregunta1 = new Resp_Cortas_Preguntas();
+        objetos[0] = pregunta.inicializarPreguntas(1);
+        objetos[1] = pregunta1.inicializarPreguntas(1);
+        objetos[2] = pregunta.inicializarPreguntas(2);
+        objetos[3] = pregunta1.inicializarPreguntas(2);
+        objetos[4] = pregunta.inicializarPreguntas(3);
+        objetos[5] = pregunta1.inicializarPreguntas(3);
+        //objetos[6] =
+        //objetos[7] =
+        //objetos[8] =
     }
 }
 
+objetos[0] = "Hola, soy una cadena";
+objetos[1] = 42;
+objetos[2] = 3.14159;
+objetos[3] = new MiClase();
+objetos[4] = new Date();
 
 
 
