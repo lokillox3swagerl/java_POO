@@ -1,15 +1,15 @@
 package examdemo;
 
 import java.util.Scanner;
-import java.util.ArrayList;
 
 public class Exam {
+    Scanner scanner = new Scanner(System.in);
     Object[] objetos = new Object[10];
     int cantidadPregunta;
-    public Exam(usuario usuario,int cantidadPregunta){
-        this.cantidadPregunta = cantidadPregunta;
+    public Exam(){//constructor vacio hacer
+        this.cantidadPregunta = 0; 
     }
-    void darExamen(){
+    void darExamen(usuario usuario){
         Mul_Pregunta pregunta = new Mul_Pregunta();
         Resp_Cortas_Preguntas pregunta1 = new Resp_Cortas_Preguntas();
         objetos[0] = pregunta.inicializarPreguntas(1);
@@ -21,32 +21,33 @@ public class Exam {
         //objetos[6] =
         //objetos[7] =
         //objetos[8] =
+        for (int i = 0; i < 6; i++) {
+            if (objetos[i] instanceof Mul_Pregunta) {
+                Mul_Pregunta mulpreg = (Mul_Pregunta) objetos[i];
+                System.out.println(mulpreg.texto);
+                for (String j : mulpreg.respuestas) {
+                    System.out.println(j);
+                }
+                String textoIngresado = scanner.nextLine();
+                if (textoIngresado.equalsIgnoreCase(mulpreg.respuestaCorrecta.get(0))){    
+                    int p = mulpreg.getPeso();                
+                    usuario.cambiarPuntaje(p);
+                    System.out.println("\nrespuesta correcta!\n");    
+                }else{
+                    System.out.println("\nIncorrecto... La respuesta correcta era = " + mulpreg.respuestaCorrecta.get(0));
+                }
+            } else if (objetos[i] instanceof Resp_Cortas_Preguntas) {
+                    Resp_Cortas_Preguntas pregcor = (Resp_Cortas_Preguntas) objetos[i];
+                    System.out.println(pregcor.texto);
+                    String textoIngresado = scanner.nextLine();
+                    if (textoIngresado.equalsIgnoreCase(pregcor.respuestaCorrecta.get(0))){    
+                        int p = pregcor.getPeso();                
+                        usuario.cambiarPuntaje(p);
+                        System.out.println("\nrespuesta correcta!\n");    
+                    }else{
+                        System.out.println("\nIncorrecto... La respuesta correcta era = " + pregcor.respuestaCorrecta.get(0));
+                    }
+                } 
+            }
+        }
     }
-}
-
-objetos[0] = "Hola, soy una cadena";
-objetos[1] = 42;
-objetos[2] = 3.14159;
-objetos[3] = new MiClase();
-objetos[4] = new Date();
-
-
-
-/*for (int i = 0; i < objetos.length; i++) {
-    if (objetos[i] instanceof String) {
-        String cadena = (String) objetos[i];
-        System.out.println("Cadena: " + cadena);
-    } else if (objetos[i] instanceof Integer) {
-        int entero = (Integer) objetos[i];
-        System.out.println("Entero: " + entero);
-    } else if (objetos[i] instanceof Double) {
-        double doble = (Double) objetos[i];
-        System.out.println("Doble: " + doble);
-    } else if (objetos[i] instanceof MiClase) {
-        MiClase miObjeto = (MiClase) objetos[i];
-        System.out.println("Objeto personalizado: " + miObjeto);
-    } else if (objetos[i] instanceof Date) {
-        Date fecha = (Date) objetos[i];
-        System.out.println("Fecha: " + fecha);
-    }
-}*/
