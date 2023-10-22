@@ -1,21 +1,28 @@
 package examdemo;
+
 import java.util.Scanner;
 import java.util.ArrayList;
 
 public class Mul_Pregunta extends Pregunta{
    Scanner scanner = new Scanner(System.in);
    ArrayList<String> respuestas;
+   ArrayList<String> respuestaCorrecta;
     public Mul_Pregunta() {
         // Llama al constructor de la clase padre que no requiere valores
         super();
         respuestas = new ArrayList<>();
+        respuestaCorrecta = new ArrayList<>();
     }
    public Mul_Pregunta (String texto, int peso){
     super(texto,peso);
     respuestas = new ArrayList<>();
+    respuestaCorrecta = new ArrayList<>();
    }
    public void agregarRespuestas(String respuesta){
     respuestas.add(respuesta);
+   }
+   public void respuestaCorrecta(String correcta){
+        respuestaCorrecta.add(correcta);
    }
    public Mul_Pregunta inicializarPreguntas(int i){
         switch(i){
@@ -24,18 +31,22 @@ public class Mul_Pregunta extends Pregunta{
         pregunta1.agregarRespuestas("a) Color blanco");
         pregunta1.agregarRespuestas("b) incoloro");
         pregunta1.agregarRespuestas("c) azul");
+        pregunta1.respuestaCorrecta("b");
+        //System.out.println(pregunta1.respuestaCorrecta.get(0));
         return pregunta1;
             case 2:
         Mul_Pregunta pregunta2 = new Mul_Pregunta("¿Que ruido hacen las girafas?",3);
         pregunta2.agregarRespuestas("a) Maullan");
         pregunta2.agregarRespuestas("b) No emiten ruidos");
         pregunta2.agregarRespuestas("c) Gruñen");
+        pregunta2.respuestaCorrecta("b");
         return pregunta2;
             case 3:
         Mul_Pregunta pregunta3 = new Mul_Pregunta("¿De que compañia pertenece la marca 'kapo'?",4);
         pregunta3.agregarRespuestas("a) Coca-Cola");
         pregunta3.agregarRespuestas("b) P&G");
         pregunta3.agregarRespuestas("c) Andina"); 
+        pregunta3.respuestaCorrecta("a");
         return pregunta3;
         }
         return null;
@@ -51,7 +62,7 @@ public class Mul_Pregunta extends Pregunta{
                         System.out.println(j);
                     }
                     String textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("b")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respuestaCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!\n");    
@@ -66,7 +77,7 @@ public class Mul_Pregunta extends Pregunta{
                         System.out.println(j);
                     }
                     textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("b")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respuestaCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!");    
@@ -81,7 +92,7 @@ public class Mul_Pregunta extends Pregunta{
                         System.out.println(j);
                     }
                     textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("a")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respuestaCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!");    
