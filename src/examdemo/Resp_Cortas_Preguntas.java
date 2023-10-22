@@ -7,8 +7,7 @@ import java.util.Scanner;
 public class Resp_Cortas_Preguntas extends Pregunta{
     Scanner scanner = new Scanner(System.in);
     ArrayList<String> resp;
-
-    
+    ArrayList<String> respCorrecta;
     public Resp_Cortas_Preguntas(){
         super();
         resp = new ArrayList<>();
@@ -16,29 +15,36 @@ public class Resp_Cortas_Preguntas extends Pregunta{
     public Resp_Cortas_Preguntas(String texto, int peso){
         super(texto, peso);
         resp = new ArrayList<>();
+        respCorrecta = new ArrayList<>();
     }
+        public void agregarRespuestas(String respuesta){
+        resp.add(respuesta);
+    }
+    public void respuestaCorrecta(String correcta){
+        respCorrecta.add(correcta);
+   }
     public Resp_Cortas_Preguntas inicializar(int i){
         switch(i){
             case 1:
                 Resp_Cortas_Preguntas pregunta1 = new Resp_Cortas_Preguntas("¿Cuántos días tiene febrero en un año bisiesto?", 1);
                 pregunta1.resp.add("29");
+                pregunta1.respuestaCorrecta("29");
                 return pregunta1;
             case 2:
                 Resp_Cortas_Preguntas pregunta2 = new Resp_Cortas_Preguntas("¿Cuál es la capital de Francia?", 2);
                 pregunta2.resp.add("Paris");
+                pregunta2.respuestaCorrecta("Paris");
                 return pregunta2;
             case 3:
                 Resp_Cortas_Preguntas pregunta3 = new Resp_Cortas_Preguntas("¿Cuál es el símbolo químico del oxígeno?", 3);
                 pregunta3.resp.add("O");
+                pregunta3.respuestaCorrecta("O");
                 return pregunta3;
             default:
                 System.out.println("Error");
                 break;
         }
         return null;
-    }
-    public void agregarRespuestas(String respuesta){
-        resp.add(respuesta);
     }
 
     public void buscar(usuario usuario){
@@ -50,7 +56,7 @@ public class Resp_Cortas_Preguntas extends Pregunta{
                 case 1:
                     System.out.println(aux.texto);
                     String textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("29")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!");    
@@ -61,7 +67,7 @@ public class Resp_Cortas_Preguntas extends Pregunta{
                 case 2:
                     System.out.println(aux.texto);
                     textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("Paris")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!");    
@@ -72,7 +78,7 @@ public class Resp_Cortas_Preguntas extends Pregunta{
                 case 3:
                     System.out.println(aux.texto);
                     textoIngresado = scanner.nextLine();
-                    if (textoIngresado.equalsIgnoreCase("O")){    
+                    if (textoIngresado.equalsIgnoreCase(aux.respCorrecta.get(0))){    
                         int p = aux.getPeso();                
                         usuario.cambiarPuntaje(p);
                         System.out.println("respuesta correcta!");    
