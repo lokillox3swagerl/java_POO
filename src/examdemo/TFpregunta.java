@@ -13,7 +13,20 @@ public class TFpregunta extends Pregunta {
         super(texto, peso);
         this.respuestaCorrecta = respuestaCorrecta;
     }
-
+    public TFpregunta inicializarPreguntas(int i){
+        switch(i){
+            case 1:
+        TFpregunta pregunta1 = new TFpregunta("Pregunta 1: ¿Java es un lenguaje de programación?", "T", 5);
+        return pregunta1;
+            case 2:
+        TFpregunta pregunta2 = new TFpregunta("Pregunta 2: ¿El cielo es verde?", "F", 3);
+        return pregunta2;
+            case 3:
+        TFpregunta pregunta3 = new TFpregunta("Pregunta 3: ¿2 + 2 = 4?", "T", 2);
+        return pregunta3;
+        }
+        return null;        
+    }
     public void buscar(usuario usuario) {
         Scanner sc = new Scanner(System.in);
 
@@ -27,11 +40,11 @@ public class TFpregunta extends Pregunta {
 
                 if (respuestaUsuario.equals("T") || respuestaUsuario.equals("F")) {
                     if (respuestaUsuario.equals(respuestaCorrecta)) {
-                        System.out.println("Respuesta correcta");
+                        System.out.println("\nRespuesta correcta");
                         int p = getPeso();
                         usuario.cambiarPuntaje(p);
                     } else {
-                        System.out.println("Respuesta incorrecta. La respuesta es: " + respuestaCorrecta);
+                        System.out.println("\nRespuesta incorrecta. La respuesta es: " + respuestaCorrecta);
                     }
                     break;
                 } else {

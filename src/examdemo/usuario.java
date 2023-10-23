@@ -5,7 +5,7 @@ import java.util.ArrayList;
 class usuario {
     int id;
     String nombre;
-    int puntaje;
+    double puntaje;
     ArrayList<usuario> usuarios;
 
     public usuario(int id, String nombre){
@@ -23,7 +23,7 @@ class usuario {
     int getId(){
         return id;
     }
-    int getPuntaje(){
+    double getPuntaje(){
         return puntaje;
     }
     void cambiarPuntaje(int puntos){
@@ -33,6 +33,7 @@ class usuario {
         nombre = usuario.getNombre();
         id = usuario.getId();
         puntaje = usuario.getPuntaje();
-        System.out.println(id+" "+nombre+" "+"puntaje = "+puntaje);
+        puntaje =(puntaje/25)*100;
+        System.out.println("ID: "+id+"\nnombre: "+nombre+" "+"\npuntaje = "+puntaje+"%");
     }
 }   
